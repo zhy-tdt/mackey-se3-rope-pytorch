@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mackey-se3-rope-unofficial"
+version = "0.2.0"
+description = "Independent PyTorch implementation of L=1 Mackey-SE(3)-RoPE and local T3 lifts"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4"]
+
+[project.urls]
+Homepage = "https://zhy-tdt.github.io/Mackey-SE3-RoPE/"
+Paper = "https://arxiv.org/abs/2612.46967"
+
+[tool.setuptools]
+packages = ["mackey_se3"]
