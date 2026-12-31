@@ -4,9 +4,41 @@
 
 Unofficial PyTorch implementation of **Mackey-SE(3)-RoPE: A Unitary Geometric Encoding for 3D Attention**.
 
-Write camera features to a key–value cache once, then query the same memory from new viewpoints. This package implements the core operators in Section 3 and includes a small CPU training example. The paper’s video generation models and training data are separate.
+**Can 3D attention combine exact SE(3) invariance, bounded operators and a write-once KV cache?**
 
-[Integration guide](docs/integration.md) · [Math and conventions](docs/math.md) · [Sample training report](sample/report.html)
+Shifting the world origin or rotating the axes leaves the relative camera poses unchanged. What does it take to keep their attention score unchanged too?
+
+**The limit.** For continuous bilinear kernels that depend on translation and factor into finite-dimensional, per-pose query and key operators, exact left-SE(3) invariance forces **both** operator families to be unbounded. This is the scope of [Theorem 1](https://arxiv.org/html/2612.46967v1#S2).
+
+**The construction.** Mackey samples plane waves on a sphere and packs opposite directions into real features. Its native encoder preserves **feature norms** and **global translation invariance** exactly. Keys and values can be written once. Only invariance to arbitrary shared rotations is approximate, with a local error bound set by the spherical quadrature rule. See [Theorem 2](https://arxiv.org/html/2612.46967v1#S3).
+
+![A 1 km common shift changes scores by at most 7.21e-14 in this run. Rotation error varies with separation and sampling rule.](docs/frame-change.svg)
+
+[Watch a 500 m origin shift](https://zhy-tdt.github.io/Mackey-SE3-RoPE/#film-worldplay) · [Explore the geometry](https://zhy-tdt.github.io/Mackey-SE3-RoPE/#demos) · [Integrate a PyTorch layer](docs/integration.md) · [Training report](sample/report.html)
+
+## Quick start
+
+### 1. Change the world frame
+
+Run from the source root with Python 3.10 or later. This check uses only the standard library.
+
+~~~bash
+python -m examples.geometry_check
+~~~
+
+The [experiment](examples/geometry_check.py) keeps the same unit query and key features for each camera pair, then applies the same shift or rotation to both poses. It also checks that moving just one camera still changes scores. Run with `--json` for the values behind the figure.
+
+The left side reports the largest observed errors across all three rules. The right side shows RMS differences between two evaluations of each discrete kernel. These are sample measurements. The paper's [local bound](docs/math.md) concerns approximation of a continuous kernel. The three rules use 6, 12 and 26 output channels per 4D block, so this is not a fixed-width model comparison.
+
+### 2. Reuse the same cache from 16 views
+
+With PyTorch 2.4+ installed, run the [cache example](examples/one_cache.py). It copies the projections of a standard attention layer, then compares repeated reads with recomputing the same history.
+
+~~~bash
+python -m examples.one_cache
+~~~
+
+With 128 history tokens and 16 query poses, K and V projections each run once instead of 16 times. The example checks the outputs against recomputation. Every query still reads the history. Preserving the original weights in this example expands each stored head from 64 to 96 channels. Projection counts alone do not measure speedup.
 
 ## Choose a starting point
 

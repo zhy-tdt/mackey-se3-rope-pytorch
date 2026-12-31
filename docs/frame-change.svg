@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="380" viewBox="0 0 1000 380" role="img" aria-labelledby="t d">
+<title id="t">Changing the world frame</title><desc id="d">For 128 pairs of cameras, the norm and global-shift residuals are near floating-point precision. Three rotation curves show the effect of the quadrature rule.</desc>
+<rect width="1000" height="380" fill="#f5f9fa" rx="12"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#102d40">
+<path d="M341 26 L341 316" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="27" y="43" font-size="23" fill="#102d40" font-weight="650" text-anchor="start">Exact in theory</text>
+<text x="27" y="91" font-size="18" fill="#102d40" font-weight="600" text-anchor="start">Feature norm</text>
+<text x="27" y="128" font-size="31" fill="#006e68" font-weight="650" text-anchor="start">7.77 × 10⁻¹⁶</text>
+<text x="27" y="155" font-size="16" fill="#435f70" font-weight="400" text-anchor="start">Max. absolute norm error</text>
+<path d="M27 180 L306 180" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="27" y="213" font-size="18" fill="#102d40" font-weight="600" text-anchor="start">Shared 1 km shift</text>
+<text x="27" y="250" font-size="31" fill="#006e68" font-weight="650" text-anchor="start">7.21 × 10⁻¹⁴</text>
+<text x="27" y="277" font-size="16" fill="#435f70" font-weight="400" text-anchor="start">Max. absolute score change</text>
+<text x="369" y="43" font-size="23" fill="#102d40" font-weight="650" text-anchor="start">Approximate under shared rotation</text>
+<text x="369" y="73" font-size="16" fill="#435f70" font-weight="400" text-anchor="start">RMS change in the encoded dot product  ·  log scale</text>
+<path d="M445 94.0 L842 94.0" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="432" y="99.0" font-size="15" fill="#435f70" font-weight="400" text-anchor="end">1</text>
+<path d="M445 134.5 L842 134.5" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="432" y="139.5" font-size="15" fill="#435f70" font-weight="400" text-anchor="end">10⁻³</text>
+<path d="M445 175.0 L842 175.0" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="432" y="180.0" font-size="15" fill="#435f70" font-weight="400" text-anchor="end">10⁻⁶</text>
+<path d="M445 215.5 L842 215.5" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="432" y="220.5" font-size="15" fill="#435f70" font-weight="400" text-anchor="end">10⁻⁹</text>
+<path d="M445 256.0 L842 256.0" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="432" y="261.0" font-size="15" fill="#435f70" font-weight="400" text-anchor="end">10⁻¹²</text>
+<text x="445" y="290" font-size="15" fill="#435f70" font-weight="400" text-anchor="middle">1/16</text>
+<text x="544" y="290" font-size="15" fill="#435f70" font-weight="400" text-anchor="middle">1/8</text>
+<text x="643" y="290" font-size="15" fill="#435f70" font-weight="400" text-anchor="middle">1/4</text>
+<text x="742" y="290" font-size="15" fill="#435f70" font-weight="400" text-anchor="middle">1/2</text>
+<text x="841" y="290" font-size="15" fill="#435f70" font-weight="400" text-anchor="middle">1</text>
+<text x="643" y="316" font-size="16" fill="#102d40" font-weight="500" text-anchor="middle">Scaled camera separation   κ ‖Δt‖</text>
+<polyline points="445,141.90 544,133.78 643,125.68 742,117.64 841,109.81" fill="none" stroke="#aa4a12" stroke-linejoin="round" stroke-width="3.1"/>
+<circle cx="445" cy="141.9018791652149" r="4.7" fill="#aa4a12"/>
+<circle cx="544" cy="133.7841695945226" r="4.7" fill="#aa4a12"/>
+<circle cx="643" cy="125.6843506015371" r="4.7" fill="#aa4a12"/>
+<circle cx="742" cy="117.64354539577843" r="4.7" fill="#aa4a12"/>
+<circle cx="841" cy="109.81264260229256" r="4.7" fill="#aa4a12"/>
+<text x="857" y="114.81264260229256" font-size="16" fill="#aa4a12" font-weight="650" text-anchor="start">Octa6</text>
+<polyline points="445,197.92 544,181.67 643,165.43 742,149.22 841,133.15" fill="none" stroke="#365bb1" stroke-linejoin="round" stroke-width="3.1"/>
+<rect x="440.5" y="193.42475853606135" width="9" height="9" fill="#365bb1"/>
+<rect x="539.5" y="177.17326775286335" width="9" height="9" fill="#365bb1"/>
+<rect x="638.5" y="160.93134866603265" width="9" height="9" fill="#365bb1"/>
+<rect x="737.5" y="144.72486939903607" width="9" height="9" fill="#365bb1"/>
+<rect x="836.5" y="128.6543423984887" width="9" height="9" fill="#365bb1"/>
+<text x="857" y="138.1543423984887" font-size="16" fill="#365bb1" font-weight="650" text-anchor="start">Icosa12</text>
+<polyline points="445,261.02 544,236.63 643,212.24 742,187.87 841,163.58" fill="none" stroke="#00766b" stroke-linejoin="round" stroke-width="3.1"/>
+<path d="M445 255.01603926589405l6 6-6 6-6-6Z" fill="#00766b"/>
+<path d="M544 230.62992907049946l6 6-6 6-6-6Z" fill="#00766b"/>
+<path d="M643 206.2444696895925l6 6-6 6-6-6Z" fill="#00766b"/>
+<path d="M742 181.87362858942566l6 6-6 6-6-6Z" fill="#00766b"/>
+<path d="M841 157.5823203883447l6 6-6 6-6-6Z" fill="#00766b"/>
+<text x="857" y="168.5823203883447" font-size="16" fill="#00766b" font-weight="650" text-anchor="start">Lebedev26</text>
+<path d="M27 333 L973 333" fill="none" stroke="#d3e0e4" stroke-width="1.2"/>
+<text x="27" y="362" font-size="16" fill="#435f70" font-weight="400" text-anchor="start">Synthetic check   ·   128 camera pairs   ·   one L = 1 block   ·   double precision   ·   fixed seed 17</text>
+</g></svg>

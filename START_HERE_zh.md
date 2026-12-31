@@ -2,6 +2,21 @@
 
 [项目主页](https://zhy-tdt.github.io/Mackey-SE3-RoPE/) · [arXiv 论文](https://arxiv.org/abs/2612.46967) · [引用](CITATION.bib) · [English](README.md)
 
+## 先看论文要解决的问题
+
+把整套世界坐标系一起平移或旋转，相机之间的相对位姿没有变化。能否让注意力打分也完全不变，同时让历史只编码一次、查询和键的位姿编码算子始终有界？
+
+定理 1 说明，在依赖平移、连续且具有有限维位姿可分离分解的双线性核中，精确的左 SE(3) 不变性会迫使查询、键两侧的算子族都无界。Mackey 用球面求积近似连续旋转不变性，保留精确的全局平移不变性和特征范数，支持写入一次、反复读取的 KV 缓存。
+
+在源码根目录运行下面两条命令。
+
+~~~bash
+python -m examples.geometry_check
+python -m examples.one_cache
+~~~
+
+第一条只需要 Python 3.10+。它比较同一批相机在整体平移、整体旋转前后的打分，也检查只移动其中一台相机时打分仍会变化。第二条需要 PyTorch 2.4+，用 16 个查询位姿核对缓存输出和重算输出。两个例子都使用合成输入。
+
 ## 第一次运行
 
 **跨平台源码包**适合已有 Python 的电脑。在解压目录打开终端，运行 `python run.py`。macOS 和 Linux 可用 `python3 run.py`。如果环境中缺少 PyTorch，首次运行会联网，在独立虚拟环境安装 CPU 版本。推荐 64 位 Python 3.11–3.14。如果已有 PyTorch，直接运行 `python run.py --offline`。所有安装位置见 [README](README.md)。
